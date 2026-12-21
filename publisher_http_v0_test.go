@@ -16,8 +16,15 @@ func TestHTTPPublisherGetContentRoute(t *testing.T) {
 	ds := datastore.NewMapDatastore()
 	defer ds.Close()
 
-	h := &Herald{}
-	dspub := &dsPublisher{h: h, ds: ds}
+	h := &Herald{
+		options: &options{
+			store: ds,
+		},
+	}
+	dspub, err := newDsPublisher(h)
+	if err != nil {
+		t.Fatalf("newDsPublisher: %v", err)
+	}
 	pub, err := newHttpPublisher(h, dspub)
 	if err != nil {
 		t.Fatalf("newHttpPublisher: %v", err)
