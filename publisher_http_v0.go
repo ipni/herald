@@ -58,7 +58,7 @@ func (p *httpPublisher) Start(ctx context.Context) error {
 func (p *httpPublisher) serveMux() *http.ServeMux {
 	mux := http.NewServeMux()
 	mux.HandleFunc("/head", p.handleGetHead)
-	mux.HandleFunc("/*", p.handleGetContent)
+	mux.HandleFunc("/", p.handleGetContent)
 	return mux
 }
 
@@ -106,7 +106,7 @@ func (p *httpPublisher) handleGetContent(w http.ResponseWriter, r *http.Request)
 		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
-	pathParam := strings.TrimPrefix("/", r.URL.RawPath)
+	pathParam := strings.TrimPrefix(r.URL.Path, "/")
 	id, err := cid.Decode(pathParam)
 	if err != nil {
 		logger.Debugw("invalid CID as path parameter while getting content", "pathParam", pathParam, "err", err)
