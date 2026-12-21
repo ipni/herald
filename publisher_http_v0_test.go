@@ -18,7 +18,7 @@ func TestHTTPPublisherGetContentRoute(t *testing.T) {
 
 	h := &Herald{
 		options: &options{
-			store: ds,
+			ds: ds,
 		},
 	}
 	dspub, err := newDsPublisher(h)
